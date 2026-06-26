@@ -55,31 +55,25 @@ function useTypewriter(words: string[]) {
   const [wordIdx, setWordIdx] = useState(0);
   const [charIdx, setCharIdx] = useState(0);
   const [deleting, setDeleting] = useState(false);
-  const [done, setDone] = useState(false);
 
   useEffect(() => {
-    if (done) return;
     const current = words[wordIdx];
     let timeout: ReturnType<typeof setTimeout>;
 
     if (!deleting && charIdx < current.length) {
       timeout = setTimeout(() => setCharIdx((c) => c + 1), 60);
     } else if (!deleting && charIdx === current.length) {
-      if (wordIdx === words.length - 1) {
-        setDone(true);
-        return;
-      }
       timeout = setTimeout(() => setDeleting(true), 1400);
     } else if (deleting && charIdx > 0) {
       timeout = setTimeout(() => setCharIdx((c) => c - 1), 35);
     } else if (deleting && charIdx === 0) {
       setDeleting(false);
-      setWordIdx((w) => w + 1);
+      setWordIdx((w) => (w + 1) % words.length);
     }
 
     setDisplay(current.slice(0, charIdx));
     return () => clearTimeout(timeout);
-  }, [charIdx, deleting, wordIdx, done, words]);
+  }, [charIdx, deleting, wordIdx, words]);
 
   return display;
 }
@@ -179,7 +173,7 @@ export default function Home() {
             marginBottom: "1rem",
           }}
         >
-          I'm Alfred Galido.
+          I'm Alfred Nobel Galido.
           <br />
           <span style={{ color: "var(--text-muted)" }}>
             {role}
